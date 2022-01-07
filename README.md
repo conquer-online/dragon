@@ -14,6 +14,33 @@ To compile and run Dragon from source,
 4. Ensure the project is being built in the x86 configuration (Conquer Online is 32-bit).
 5. Build and run the project.
 
+## Projects
+
+Dragon is made up of multiple projects:
+
+* __Dragon__: Not included in this version of Dragon, but is usually the patching app.
+* __Dragon.Launcher__: The code injector that accepts command-line arguments from the app.
+* __Dragon.Module__: Library containing shared classes for the injected modules. 
+* __Dragon.Module.Connect__: Injected DLL for redirecting socket connections for private servers.
+* __Dragon.Module.Flash__: Injected DLL for loading ActiveX Flash from the client rather than the system.
+* __Dragon.Module.Websites__: Injected DLL for redirecting / blocking website popups.
+
+To use Dragon.Launcher from your own Dragon app, call using runas. That way, your app doesn't need to run as admin and Windows will prompt the user when clicking Play. See the C# example below:
+
+```csharp
+Process? launch = Process.Start(new ProcessStartInfo {
+    WorkingDirectory = Environment.CurrentDirectory,
+    FileName = Resources.LaunchExecutableName, // Absolute path to Conquer.exe
+    WindowStyle = ProcessWindowStyle.Hidden,
+    UseShellExecute = true,
+    Verb = "runas",
+    Arguments = string.Format("{0} {1} {2}", 
+        clientFolder, // Path to top directory
+        Resources.ClientExecutableName, // Conquer.exe
+        Resources.ClientExecutableArguments), // blacknull
+    });
+```
+
 ## FAQs
 
 * __Q: Why is Conquer.Loader.exe showing up as a virus in my anti-virus?__<br />
