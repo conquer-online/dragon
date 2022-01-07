@@ -30,7 +30,7 @@ To use Dragon.Launcher from your own Dragon app, call using runas. That way, you
 ```csharp
 Process? launch = Process.Start(new ProcessStartInfo {
     WorkingDirectory = Environment.CurrentDirectory,
-    FileName = Resources.LaunchExecutableName, // Absolute path to Conquer.exe
+    FileName = Resources.LaunchExecutableName, // Dragon.Launch.exe
     WindowStyle = ProcessWindowStyle.Hidden,
     UseShellExecute = true,
     Verb = "runas",
