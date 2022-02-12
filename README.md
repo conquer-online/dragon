@@ -25,6 +25,8 @@ Dragon is made up of multiple projects:
 * __Dragon.Module.Flash__: Injected DLL for loading ActiveX Flash from the client rather than the system.
 * __Dragon.Module.Websites__: Injected DLL for redirecting / blocking website popups.
 
+## Usage
+
 To use Dragon.Launcher from your own Dragon app, call using runas. That way, your app doesn't need to run as admin and Windows will prompt the user when clicking Play. See the C# example below:
 
 ```csharp
@@ -40,6 +42,8 @@ Process? launch = Process.Start(new ProcessStartInfo {
         Resources.ClientExecutableArguments), // blacknull
     });
 ```
+
+If you wish to use the program as-is without an external autopatcher, then you can create a shortcut to the Dragon.Launcher.exe executable in Windows and provide the shortcut's target with the following command-line arguments: "<client_path>", "Conquer.exe", "blacknull". In advanced, check "Run as administrator" (required so the program can start Conquer.exe and queue modules on its main thread).
 
 ## FAQs
 
