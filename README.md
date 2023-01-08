@@ -11,8 +11,11 @@ To compile and run Dragon from source,
 1. Download and install VC++22 using the Visual Studio 2022 installer.
 2. In Dragon.Launch's project Debugging properties, find Command Arguments.
 3. Set arguments for the client path, exe, and blacknull. Example: "G:\Conquer\5615" Conquer.exe blacknull.
-4. Ensure the project is being built in the x86 configuration (Conquer Online is 32-bit).
+4. Ensure the project is being built in the x86 configuration (Conquer Online is 32-bit) -> (Build > Configuration Manager > Platform > Win32)
 5. Build and run the project.
+
+* Project does not compile for standard g++ compiler. Use VS Community 2022 along with the project files provided. 
+* Filesystem namespace by default may not work. You can resolve this by updating the project properties to use ISO C++ 17 (Project > ...Properties > General > C++ Language Standard)
 
 ## Projects
 
