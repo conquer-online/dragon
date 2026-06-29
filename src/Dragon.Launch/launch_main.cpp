@@ -1,5 +1,5 @@
 //
-// Spirited ï¿½ All Rights Reserved
+// Spirited © All Rights Reserved
 //
 // This source code is govered by a BSD-3 software license, included in the top directory
 // of the project. Redistribution and use in source and binary forms, with or without
@@ -19,20 +19,19 @@ using namespace std;
 // the launcher executable is missing and prompt the user with additional instructions.
 int main(int argc, char *argv[])
 {
-    if (argc < 3) {
-        printf("%s\n", "Invalid arguments. Expected:");
-        printf("%s %s\n", argv[0], "client_path client_exe [<client_argument>...]");
-        return ERROR_BAD_ARGUMENTS;
-    }
-
     // Create the client process in a suspended state
     vector<LPCSTR> arguments(argv, argv + argc);
-    LPCSTR clientDirectory = arguments[1];
-    LPCSTR clientExecutable = arguments[2];
+    LPCSTR clientDirectory = arguments.size() < 2 ? "." : arguments[1];
+    LPCSTR clientExecutable = arguments.size() < 3 ? "Conquer.exe" : arguments[2];
 
     PROCESS_INFORMATION processInfo;
     ostringstream processArguments;
-    copy(arguments.begin() + 3, arguments.end(), ostream_iterator<string>(processArguments, " "));
+    if (arguments.size() > 3) {
+        copy(arguments.begin() + 3, arguments.end(), ostream_iterator<string>(processArguments, " "));
+    }
+    else {
+        processArguments << "blacknull";
+    }
 
     DWORD result = dragon::StartProcess(
         clientDirectory, clientExecutable, processArguments.str(), processInfo);
