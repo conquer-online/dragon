@@ -8,8 +8,6 @@
 
 #pragma once
 
-#include <wtypes.h>
-
 namespace dragon {
 
 class ModuleInstance;

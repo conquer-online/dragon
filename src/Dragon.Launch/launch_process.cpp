@@ -28,9 +28,9 @@ DWORD StartProcess(
     PROCESS_INFORMATION& processInfo)
 {
     // Create the process
-    std::filesystem::path clientPath(clientDirectory);
-    std::filesystem::path exePath(fileName);
-    std::filesystem::path fullPath(clientPath / exePath);
+    filesystem::path clientPath(clientDirectory);
+    filesystem::path exePath(fileName);
+    filesystem::path fullPath(clientPath / exePath);
 
     STARTUPINFO startupInfo;
     ZeroMemory(&startupInfo, sizeof(startupInfo));

@@ -1,5 +1,5 @@
 //
-// Spirited © All Rights Reserved
+// Spirited ï¿½ All Rights Reserved
 //
 // This source code is govered by a BSD-3 software license, included in the top directory
 // of the project. Redistribution and use in source and binary forms, with or without
@@ -9,8 +9,6 @@
 #include "launch.h"
 #include "launch_process.h"
 
-#include <stdio.h>
-#include <stdlib.h>
 #include <sstream>
 #include <vector>
 
